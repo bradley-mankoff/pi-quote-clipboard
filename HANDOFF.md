@@ -9,6 +9,7 @@ Gives a Mac the `ctrl+q` prompt quote, and carries the fix for a nested-bullet b
 ```
 Responding to:
 > "the text you copied"
+
 My response: |
 ```
 
@@ -61,14 +62,14 @@ What is not confirmed: the exact clipboard the Boss copied was not captured, so 
 ## Part A: check the folder on the home Mac
 
 1. `cd pi-quote-clipboard`
-2. `npm test`. Expect 9 pass, 0 fail.
+2. `npm test`. Expect 10 pass, 0 fail.
 
 ## Part B: upgrade the work Mac
 
 The work Mac already has `~/.pi/agent/extensions/quote-clipboard.ts`. Copying this folder on top of it would register `ctrl+q` twice, so remove the loose file as part of the update.
 
 1. Run `pi install git:github.com/bradley-mankoff/pi-quote-clipboard`. The repository is public, so no GitHub token is needed. This adds the source to `~/.pi/agent/settings.json`.
-2. To check the tests before installing, clone the repository and run `npm test`. Expect 9 pass, 0 fail.
+2. To check the tests before installing, clone the repository and run `npm test`. Expect 10 pass, 0 fail.
 3. If the work Mac cannot reach GitHub, copy the folder over instead and run `pi install <path-to-pi-quote-clipboard>`.
 4. Delete `~/.pi/agent/extensions/quote-clipboard.ts`. Only one copy may register `ctrl+q`.
 5. Restart pi, or run `/reload`.

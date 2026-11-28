@@ -3,6 +3,7 @@
  *
  *     Responding to:
  *     > "the copied text"
+ *
  *     My response: |
  *
  * The label above the quote and the quotes around it both exist so the model can tell the quoted
@@ -62,7 +63,10 @@ export function buildQuotedPrompt(clipboard: string, existingPrompt = ""): strin
 	body[0] = `> "${lines[0]}`;
 	body[body.length - 1] += '"';
 
+	// The blank line before "My response:" ends the blockquote. Without it CommonMark reads the
+	// reply as a lazy continuation line of the quote's last paragraph, and the whole message
+	// renders as quoted.
 	const before = existingPrompt.trimEnd();
 	const lead = !before.trim() ? "" : before.endsWith("\n") ? "\n" : "\n\n";
-	return `${before}${lead}Responding to:\n${body.join("\n")}\nMy response: `;
+	return `${before}${lead}Responding to:\n${body.join("\n")}\n\nMy response: `;
 }

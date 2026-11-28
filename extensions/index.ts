@@ -4,6 +4,7 @@
  *
  *     Responding to:
  *     > "the selected text"
+ *
  *     My response: what you think of it
  *
  * Herdr copies mouse selections on its own (copy_on_select defaults to true), so the loop is

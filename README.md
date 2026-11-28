@@ -5,6 +5,7 @@ pi-quote-clipboard is an extension for the [pi coding agent](https://github.com/
 ```
 Responding to:
 > "the text you copied"
+
 My response: |
 ```
 
@@ -37,6 +38,7 @@ Remove an older loose copy first. A file at `~/.pi/agent/extensions/quote-clipbo
 - `ctrl+q` appends to whatever the prompt already holds, separated by one blank line. It never replaces a draft. `ctrl+-` undoes the insert.
 - The quote goes in with `setEditorText`, not a paste, so a long clipboard is not folded into a `[paste #N]` marker. `getEditorText` expands markers already in the prompt, so nothing is lost.
 - Trailing padding from a terminal selection and pi's left margin are trimmed. Deeper indentation is kept, capped at three spaces so a nested bullet stays a list item inside the blockquote.
+- A blank line separates the quote from `My response:`. Without it Markdown reads the reply as a continuation of the quote, and the whole message renders as quoted.
 - One pair of quotes wraps the whole selection: it opens on the first quoted line and closes on the last.
 - A clipboard that holds only whitespace raises a warning and leaves the prompt alone.
 - `ctrl+q` is the key because Ghostty here treats Option as a text key, so `alt+q` never reaches pi, and pi binds `ctrl+q` itself only on Windows and WSL.
@@ -47,4 +49,4 @@ Remove an older loose copy first. A file at `~/.pi/agent/extensions/quote-clipbo
 npm test
 ```
 
-Nine cases: a single line, a multi-line block, a blank line inside the quote, terminal padding and pi's left margin, a nested second bullet, a tab-indented paste, appending to an existing draft, trailing whitespace in a draft, and a whitespace-only clipboard.
+Ten cases: a single line, a multi-line block, a blank line inside the quote, terminal padding and pi's left margin, a nested second bullet, a tab-indented paste, appending to an existing draft, trailing whitespace in a draft, a whitespace-only clipboard, and the reply staying outside the quote when rendered.
