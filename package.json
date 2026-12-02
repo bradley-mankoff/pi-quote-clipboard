@@ -37,9 +37,16 @@
     ]
   },
   "scripts": {
+    "lint": "oxlint .",
     "test": "node --test \"test/*.test.ts\""
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "0.2.0",
+    "@oxlint/plugins": "1.96.0",
+    "oxlint": "1.96.0",
+    "tsrs": "7.1.0-beta.tsrs8"
   }
 }
