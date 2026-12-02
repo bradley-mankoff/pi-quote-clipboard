@@ -21,7 +21,7 @@
  *     no-widen-then-assert                         quality/no-widen-then-assert
  *     oxc/no-accumulating-spread (native rule)     oxc/no-accumulating-spread
  *
- * The preset's quality/ plugin is @nkzw/oxlint-config's copy of anti-slop at commit
+ * The preset's quality/ plugin is @nkzw/oxlint-config's adaptation of anti-slop at commit
  * 13909c9e07590f5a85d93c62712259fe14a883f7, so a rule change made between 13909c9e and 63dbb09f
  * reaches this repo only if someone ports it by hand.
  *
@@ -31,7 +31,7 @@ import { eslintCompatPlugin } from "@oxlint/plugins";
 
 import { noModuleMockingRule } from "./rules/no-module-mocking.ts";
 import { noRuntimeTypeofRule } from "./rules/no-runtime-typeof.ts";
-import { noForbiddenTermInSymbolNamesRule } from "./rules/no-shape-in-symbol-names.ts";
+import { noShapeInSymbolNamesRule } from "./rules/no-shape-in-symbol-names.ts";
 import { noUnknownParametersRule } from "./rules/no-unknown-parameters.ts";
 import { requireReadableSpacingRule } from "./rules/require-readable-spacing.ts";
 import { requireSafetyCommentForTypeAssertionRule } from "./rules/require-safety-comment-for-type-assertion.ts";
@@ -42,7 +42,7 @@ const antiSlopPlugin = eslintCompatPlugin({
 	rules: {
 		"no-module-mocking": noModuleMockingRule,
 		"no-runtime-typeof": noRuntimeTypeofRule,
-		"no-shape-in-symbol-names": noForbiddenTermInSymbolNamesRule,
+		"no-shape-in-symbol-names": noShapeInSymbolNamesRule,
 		"no-unknown-parameters": noUnknownParametersRule,
 		"require-readable-spacing": requireReadableSpacingRule,
 		"require-safety-comment-for-type-assertion": requireSafetyCommentForTypeAssertionRule,
