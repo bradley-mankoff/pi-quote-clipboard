@@ -27,7 +27,8 @@ function normalizeIndent(line: string): string {
 	const indent = /^[ \t]*/.exec(line)?.[0] ?? "";
 	// A tab can be four columns wide on screen but is one character in the string, so measure it
 	// as spaces before deciding how much of it survives.
-	const width = indent.replace(/\t/g, "  ").length;
+	const width = indent.replaceAll("\t", "  ").length;
+
 	return " ".repeat(Math.min(width, MAX_QUOTE_INDENT)) + line.slice(indent.length);
 }
 
@@ -39,20 +40,30 @@ function normalizeIndent(line: string): string {
  */
 export function buildQuotedPrompt(clipboard: string, existingPrompt = ""): string | null {
 	let lines = clipboard
-		.replace(/\r\n?/g, "\n")
+		.replaceAll(/\r\n?/g, "\n")
 		.split("\n")
 		// A terminal selection carries the padding to the pane edge on every line, and pi's left
 		// margin sits in front of the selected text. Both go.
 		.map((line) => line.trimEnd());
-	while (lines.length > 0 && lines[0] === "") lines.shift();
-	while (lines.length > 0 && lines.at(-1) === "") lines.pop();
-	if (lines.length === 0) return null;
+
+	while (lines.length > 0 && lines[0] === "") {
+		lines.shift();
+	}
+
+	while (lines.length > 0 && lines.at(-1) === "") {
+		lines.pop();
+	}
+
+	if (lines.length === 0) {
+		return null;
+	}
 
 	// The shallowest line is pi's margin, plus any selection padding that survived on it. Removing
 	// its indentation from every line keeps deeper indentation relative to it.
 	const margin = Math.min(
 		...lines.filter((line) => line !== "").map((line) => line.length - line.trimStart().length),
 	);
+
 	lines = lines.map((line) => normalizeIndent(line.slice(margin)));
 
 	// Every line takes the quote prefix, including blank ones, so a blank line does not end the
@@ -68,5 +79,6 @@ export function buildQuotedPrompt(clipboard: string, existingPrompt = ""): strin
 	// renders as quoted.
 	const before = existingPrompt.trimEnd();
 	const lead = !before.trim() ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+
 	return `${before}${lead}Responding to:\n${body.join("\n")}\n\nMy response: `;
 }

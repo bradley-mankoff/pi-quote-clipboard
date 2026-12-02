@@ -25,6 +25,16 @@ export default defineConfig({
 		"tools/oxlint/anti-slop/**",
 	],
 	jsPlugins: [{ name: "anti-slop", specifier: "./tools/oxlint/anti-slop/index.ts" }],
+	overrides: [
+		{
+			// node:test tracks and reports each test() promise, so awaiting or voiding it adds only noise.
+			files: [
+				"**/*.{test,spec,integration,e2e}.{ts,tsx,mts,cts}",
+				"**/__tests__/**/*.{ts,tsx,mts,cts}",
+			],
+			rules: { "typescript/no-floating-promises": "off" },
+		},
+	],
 	rules: {
 		"anti-slop/no-module-mocking": "error",
 		"anti-slop/no-runtime-typeof": "error",

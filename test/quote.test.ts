@@ -30,6 +30,7 @@ test("terminal padding and pi's left margin are trimmed, deeper indentation surv
 		"      - five minutes      ",
 		"                        ",
 	].join("\n");
+
 	assert.equal(
 		buildQuotedPrompt(pasted),
 		'Responding to:\n> "Some text:\n> - Pause\n>   - five minutes"\n\nMy response: ',
@@ -43,10 +44,12 @@ test("a nested bullet deeper than four columns keeps its marker inside the quote
 	const pasted = "  - Pause\n        - five minutes\n";
 	const quoted = buildQuotedPrompt(pasted);
 	assert.equal(quoted, 'Responding to:\n> "- Pause\n>    - five minutes"\n\nMy response: ');
+
 	const indents = quoted
 		.split("\n")
 		.filter((line) => line.startsWith("> "))
 		.map((line) => line.slice(2).length - line.slice(2).trimStart().length);
+
 	assert.ok(Math.max(...indents) <= 3, `no line may reach the code-block indent: ${indents}`);
 });
 

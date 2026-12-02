@@ -28,17 +28,23 @@ export default function (pi: ExtensionAPI) {
 		description: "Quote the clipboard into the prompt",
 		handler: (ctx) => {
 			let text: string;
+
 			try {
 				text = execFileSync("pbpaste", { encoding: "utf8" });
 			} catch {
 				ctx.ui.notify("quote-clipboard: pbpaste failed", "error");
+
 				return;
 			}
+
 			const next = buildQuotedPrompt(text, ctx.ui.getEditorText());
+
 			if (next === null) {
 				ctx.ui.notify("quote-clipboard: the clipboard is empty", "warning");
+
 				return;
 			}
+
 			ctx.ui.setEditorText(next);
 		},
 	});
